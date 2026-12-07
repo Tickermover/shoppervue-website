@@ -1,7 +1,7 @@
 // Serves the ShopperVue eBay shop page on shoppervue.com.
 // All other hosts (localseoplus.com) get the normal site.
 const SHOP_HOST = /(^|\.)shoppervue\.com$/i;
-const KEEP = new Set(['/googled8c53f815bf39241.html']);
+const KEEP = new Set(['/googled8c53f815bf39241.html', '/googled8c53f815bf39241']);
 const ICONS = {
   '/favicon.ico': '/shop/favicon.svg',
   '/favicon.svg': '/shop/favicon.svg',
