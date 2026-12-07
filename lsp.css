@@ -241,6 +241,12 @@ footer b{color:#fff;display:block;margin-bottom:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.wordup span,.pin,.road{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
+.promo{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:38px;padding:7px 16px;background:linear-gradient(90deg,#1a1f3d,#2a2350 50%,#1a1f3d);border-bottom:1px solid rgba(255,138,61,.35);color:#e9eaf4;font-size:14px;text-align:center}
+.promo b{color:#fff}.promo code{font-family:inherit;font-weight:800;letter-spacing:.06em;color:#ff8a3d;border:1px dashed rgba(255,138,61,.7);border-radius:6px;padding:1px 7px}
+.promo a{color:#ff8a3d;font-weight:700;text-decoration:none;white-space:nowrap}.promo a:hover{text-decoration:underline}
+body.has-promo .nav{top:52px}
+body.has-promo .hero{padding-top:186px}
+@media(max-width:600px){.promo{font-size:12px;gap:6px;flex-wrap:nowrap;white-space:nowrap}.promo .pe,.promo .pl{display:none}body.has-promo .nav{top:46px}body.has-promo .hero{padding-top:150px}}
 
 .sub-hero{padding:150px 0 90px}
 .crumb{font-size:13.5px;color:#9aa3bd;margin-bottom:18px}.crumb a{color:#c9cfe0;text-decoration:none}

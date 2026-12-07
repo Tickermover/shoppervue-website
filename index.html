@@ -254,10 +254,18 @@ footer b{color:#fff;display:block;margin-bottom:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.wordup span,.pin,.road{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
+.promo{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:38px;padding:7px 16px;background:linear-gradient(90deg,#1a1f3d,#2a2350 50%,#1a1f3d);border-bottom:1px solid rgba(255,138,61,.35);color:#e9eaf4;font-size:14px;text-align:center}
+.promo b{color:#fff}.promo code{font-family:inherit;font-weight:800;letter-spacing:.06em;color:#ff8a3d;border:1px dashed rgba(255,138,61,.7);border-radius:6px;padding:1px 7px}
+.promo a{color:#ff8a3d;font-weight:700;text-decoration:none;white-space:nowrap}.promo a:hover{text-decoration:underline}
+body.has-promo .nav{top:52px}
+body.has-promo .hero{padding-top:186px}
+@media(max-width:600px){.promo{font-size:12px;gap:6px;flex-wrap:nowrap;white-space:nowrap}.promo .pe,.promo .pl{display:none}body.has-promo .nav{top:46px}body.has-promo .hero{padding-top:150px}}
 </style>
 </head>
 <body>
 
+<div class="promo" id="promo" role="region" aria-label="Welcome offer"><span><b class="pl">Welcome offer:</b> 20% off your first order with code <code>WELCOME20</code></span><span class="pe">· Ends 6 January 2027 ·</span><a href="/#check"><span class="pe">Claim it </span>→</a></div>
+<script>(function(){var b=document.getElementById('promo');if(Date.now()>=Date.parse('2027-01-07T00:00:00Z')){b.remove();return}document.body.classList.add('has-promo')})();</script>
 <header class="nav" id="nav"><div class="nav-in">
   <a class="logo" href="#top" aria-label="LocalSEOPlus home"><svg class="lpin" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e24a1c"/></linearGradient></defs><circle cx="20" cy="20" r="15" fill="none" stroke="url(#lg1)" stroke-width="5.5"/><path d="M31 31l11 11" stroke="url(#lg1)" stroke-width="6" stroke-linecap="round"/><path d="M20 10.5c-4.4 0-8 3.5-8 7.9 0 6 8 13.1 8 13.1s8-7.1 8-13.1c0-4.4-3.6-7.9-8-7.9z" fill="#fff"/><circle cx="20" cy="18.3" r="3" fill="#e2551d"/></svg><span class="lw">LocalSEO<span class="plus">Plus</span></span></a>
   <nav aria-label="Main"><a href="/local-seo-services">Local SEO</a><a href="#services">Pricing</a><a href="/google-review-cards">Review cards</a><a href="#work">Websites</a><a href="#about">About</a></nav>
@@ -478,7 +486,7 @@ footer b{color:#fff;display:block;margin-bottom:8px}
   const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
   // form
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
-    const body=`Business name: ${v('bn')}\nTown: ${v('tw')}\nMy email: ${v('em')}\n\n${v('ms')}`;
+    const body=`Business name: ${v('bn')}\nTown: ${v('tw')}\nMy email: ${v('em')}\n\n${v('ms')}`+(document.getElementById('promo')?'\n\nWelcome code: WELCOME20 (20% off first order)':'');
     location.href='mailto:hello@localseoplus.com?subject='+encodeURIComponent('Free listing check: '+v('bn'))+'&body='+encodeURIComponent(body)});
 })();
 </script>
