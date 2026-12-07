@@ -241,12 +241,14 @@ footer b{color:#fff;display:block;margin-bottom:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.wordup span,.pin,.road{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
-.promo{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:38px;padding:7px 16px;background:linear-gradient(90deg,#1a1f3d,#2a2350 50%,#1a1f3d);border-bottom:1px solid rgba(255,138,61,.35);color:#e9eaf4;font-size:14px;text-align:center}
-.promo b{color:#fff}.promo code{font-family:inherit;font-weight:800;letter-spacing:.06em;color:#ff8a3d;border:1px dashed rgba(255,138,61,.7);border-radius:6px;padding:1px 7px}
-.promo a{color:#ff8a3d;font-weight:700;text-decoration:none;white-space:nowrap}.promo a:hover{text-decoration:underline}
-body.has-promo .nav{top:52px}
-body.has-promo .hero{padding-top:186px}
-@media(max-width:600px){.promo{font-size:12px;gap:6px;flex-wrap:nowrap;white-space:nowrap}.promo .pe,.promo .pl{display:none}body.has-promo .nav{top:46px}body.has-promo .hero{padding-top:150px}}
+.offer{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 26px;padding:16px 22px;border-radius:18px;background:#fff4e8;border:1.5px dashed #ff7a3d;color:#1b1f33;font-size:16px}
+.offer .ot{background:#ff5a2a;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+.offer code{font-family:inherit;font-weight:800;font-size:17px;letter-spacing:.06em;color:#d9461a;background:#fff;border:1.5px solid #ffb48f;border-radius:8px;padding:2px 10px}
+.offer .oe{margin-left:auto;font-size:14px;color:#6b6f80}
+.wp{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#d9461a;background:#fff1e8;border-radius:8px;padding:4px 10px}
+.card.hot .wp{background:rgba(255,122,61,.16);color:#ffb08a}
+.launch .wp{display:block;width:max-content;margin:8px 0 0 auto}
+@media(max-width:600px){.offer .oe{margin-left:0}}
 
 .sub-hero{padding:150px 0 90px}
 .crumb{font-size:13.5px;color:#9aa3bd;margin-bottom:18px}.crumb a{color:#c9cfe0;text-decoration:none}
