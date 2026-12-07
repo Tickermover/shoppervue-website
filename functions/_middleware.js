@@ -1,20 +1,14 @@
-// Serves the ShopperVue eBay shop page on shoppervue.com.
-// All other hosts (localseoplus.com) get the normal site.
+// www.shoppervue.com serves the ShopperVue shop from /sv.
+// Every other host (localseoplus.com) gets the normal site.
 const SHOP_HOST = /(^|\.)shoppervue\.com$/i;
 const KEEP = new Set(['/googled8c53f815bf39241.html', '/googled8c53f815bf39241']);
-const ICONS = {
-  '/favicon.ico': '/shop/favicon.svg',
-  '/favicon.svg': '/shop/favicon.svg',
-  '/apple-touch-icon.png': '/shop/apple-touch-icon.png',
-};
 
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   const p = url.pathname;
 
   if (!SHOP_HOST.test(url.hostname)) {
-    // Keep the shop page off localseoplus.com
-    if (p === '/shop' || p.startsWith('/shop/')) {
+    if (p === '/sv' || p.startsWith('/sv/') || p === '/shop' || p.startsWith('/shop/')) {
       return Response.redirect('https://www.shoppervue.com/', 301);
     }
     return next();
@@ -23,24 +17,20 @@ export async function onRequest({ request, next, env }) {
   if (url.hostname !== 'www.shoppervue.com') {
     return Response.redirect('https://www.shoppervue.com' + p + url.search, 301);
   }
-  if (KEEP.has(p) || p.startsWith('/shop/img/') || p === '/shop/favicon.svg' || p === '/shop/apple-touch-icon.png') {
-    return next();
+  if (KEEP.has(p)) return next();
+  if (p === '/index.html' || p === '/index') return Response.redirect('https://www.shoppervue.com/', 301);
+  if (p.endsWith('.html')) return Response.redirect('https://www.shoppervue.com' + p.slice(0, -5), 301);
+
+  const target = new URL('/sv' + p, url);
+  const r = await env.ASSETS.fetch(new Request(target, request));
+  if (r.status >= 300 && r.status < 400) {
+    const loc = r.headers.get('location') || '/';
+    const clean = loc.replace(/^(https?:\/\/[^/]+)?\/sv(?=\/|$)/, '') || '/';
+    return Response.redirect('https://www.shoppervue.com' + clean, 301);
   }
-  if (ICONS[p]) return env.ASSETS.fetch(new URL(ICONS[p], url));
-  if (p === '/robots.txt') {
-    return new Response('User-agent: *\nAllow: /\nSitemap: https://www.shoppervue.com/sitemap.xml\n', {
-      headers: { 'content-type': 'text/plain; charset=utf-8' },
-    });
+  if (r.status === 404) {
+    const nf = await env.ASSETS.fetch(new Request(new URL('/sv/404', url)));
+    return new Response(nf.body, { status: 404, headers: nf.headers });
   }
-  if (p === '/sitemap.xml') {
-    return new Response(
-      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.shoppervue.com/</loc></url></urlset>\n',
-      { headers: { 'content-type': 'application/xml; charset=utf-8' } }
-    );
-  }
-  if (p === '/') {
-    const r = await env.ASSETS.fetch(new URL('/shop/', url));
-    return new Response(r.body, { status: r.status, headers: r.headers });
-  }
-  return Response.redirect('https://www.shoppervue.com/', 301);
+  return new Response(r.body, { status: r.status, headers: r.headers });
 }
