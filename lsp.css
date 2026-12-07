@@ -247,6 +247,9 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 .sub-hero h1{font-size:clamp(40px,5.4vw,70px);margin:0 0 20px;max-width:900px}
 .sub-hero h1 em.s{background:linear-gradient(100deg,#ff8a3d,#ff4d2e 60%,#ff6fa0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .sub-hero .lead{max-width:720px}
+.sub-hero .mesh{opacity:.42}
+.sub-hero .mesh i:nth-child(1){background:radial-gradient(circle,rgba(196,92,44,.75) 0,transparent 62%)}
+.sub-hero .mesh i:nth-child(3){opacity:.6}
 .prose{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
 .prose p{color:var(--soft);font-size:17.5px;margin-bottom:16px}
 .prose h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 20px}
