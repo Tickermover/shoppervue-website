@@ -23,8 +23,8 @@ export async function onRequest({ request, next, env }) {
 
   const target = new URL('/sv' + p, url);
   const r = await env.ASSETS.fetch(new Request(target, request));
-  if (r.status >= 300 && r.status < 400) {
-    const loc = r.headers.get('location') || '/';
+  if ([301, 302, 303, 307, 308].includes(r.status) && r.headers.get('location')) {
+    const loc = r.headers.get('location');
     const clean = loc.replace(/^(https?:\/\/[^/]+)?\/sv(?=\/|$)/, '') || '/';
     return Response.redirect('https://www.shoppervue.com' + clean, 301);
   }
