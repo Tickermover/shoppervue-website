@@ -1,0 +1,17 @@
+# ShopperVue
+
+> ShopperVue is a small UK online seller of home, kitchen, drinkware and car accessories, run by Mousumi Kheto. All orders are placed and paid for through the ShopperVue eBay shop (https://www.ebay.co.uk/usr/shoppervue), with eBay Money Back Guarantee protection.
+
+Delivery: free to UK addresses. Returns: 30 days; the buyer pays return postage.
+
+## Products
+- [Handheld electric milk frother, rechargeable](https://www.shoppervue.com/p/milk-frother)
+- [16-in-1 vegetable chopper and dicer](https://www.shoppervue.com/p/vegetable-chopper)
+- [1 litre leakproof sports water bottle](https://www.shoppervue.com/p/sports-water-bottle-1l)
+- [1 litre flip-top gym and travel bottle](https://www.shoppervue.com/p/flip-top-water-bottle-1l)
+- [1 litre sports water bottle, 2-pack](https://www.shoppervue.com/p/water-bottle-2-pack)
+- [Car back seat organiser for kids with tablet holder, 2 pack](https://www.shoppervue.com/p/car-seat-organiser)
+- [83cm reacher grabber and litter picker](https://www.shoppervue.com/p/reacher-grabber)
+
+## Help
+- [Delivery, returns and help](https://www.shoppervue.com/help)

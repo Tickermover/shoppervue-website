@@ -203,7 +203,7 @@ section{padding:120px 0}
 .final-in h2{font-size:clamp(38px,5vw,66px)}
 .final-in p{color:#b9c0d6;margin:16px auto 32px;max-width:520px}
 footer{background:var(--ink);color:#a7aec5;padding:70px 0 40px;font-size:14.5px}
-.cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr 1fr;gap:32px}
+.cols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:28px}
 footer a{text-decoration:none;line-height:1.9}footer a:hover{color:#fff}
 footer .logo{color:#fff;margin-bottom:12px}
 footer b{color:#fff;display:block;margin-bottom:8px}
@@ -223,9 +223,10 @@ footer b{color:#fff;display:block;margin-bottom:8px}
   .steps::before,.steps::after{display:none}
   .nav nav{display:none}
   .launch{flex-direction:column;align-items:flex-start}
-  .cols{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
+  .cols{grid-template-columns:1fr}
   body{font-size:16px}
   section{padding:84px 0}
   .pgrid,.wgrid,.steps{grid-template-columns:1fr}
@@ -547,3 +548,6 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 .rel a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:980px){.prose{grid-template-columns:1fr}.inc,.pgrid.three{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.inc,.pgrid.three{grid-template-columns:1fr}.sub-hero{padding:120px 0 70px}}
+
+@media(max-width:1200px) and (min-width:981px){.cols{grid-template-columns:repeat(3,1fr)}}
+.prose ol{padding-left:22px;margin:0 0 18px}.prose ol li{margin:0 0 10px}
