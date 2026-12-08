@@ -287,7 +287,7 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 .ps-btn{margin-top:6cqw;background:#1463ff;color:#fff;border-radius:99px;text-align:center;font-size:7cqw;font-weight:700;padding:5cqw}
 .ph-nfc{position:absolute;left:0;bottom:70px;width:260px;height:164px;z-index:3;transform:rotate(-10deg);border-radius:14px;box-shadow:0 30px 50px -16px rgba(0,0,0,.85);animation:phTap 4.5s ease-in-out infinite}
 .ph-nfc .rc-face{position:absolute;inset:0;border-radius:14px}
-.ph-nfc .rc-big{font-size:18px;margin-top:14px}
+.ph-nfc .rc-big{font-size:18px;margin-top:14px}.ph-nfc .rc-lg{white-space:nowrap;font-size:13.5px}
 @keyframes phTap{0%,100%{transform:rotate(-10deg) translate(0,0)}45%,60%{transform:rotate(-6deg) translate(26px,-18px)}}
 .ph-rev .rc-ripple{left:30%;top:58%;z-index:4}
 .ph-toast{position:absolute;right:-8px;top:36px;z-index:4;display:flex;gap:10px;align-items:center;background:#fff;color:#141826;border-radius:16px;padding:11px 14px;font:600 13px "Inter Tight",sans-serif;box-shadow:0 20px 40px -16px rgba(0,0,0,.7);animation:rcToast 4.5s ease-in-out infinite}
@@ -304,6 +304,16 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 .ring b{position:absolute;left:0;right:0;top:24px;font-size:22px;font-weight:800}.ring small{position:absolute;left:0;right:0;top:50px;font-size:10.5px;color:#6b7186;font-weight:600}
 .ring.aft b{color:#0f8a55}.ev-rings .arr{font-size:20px;color:#ff5a2a;font-weight:800}
 .ev-post .ph{height:140px;background-size:cover;background-position:center 55%;align-items:flex-end;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+
+.ph-pack{bottom:40px;padding:12px 14px 6px}
+.pk-search{display:flex;gap:9px;align-items:center;border:1.5px solid #e3e6ee;border-radius:999px;padding:8px 14px;font:600 13.5px "Inter Tight",sans-serif;color:#1b2033}
+.pk-search svg{width:15px;height:15px;color:#7b8197;flex:none}
+.pk-search span:after{content:"|";animation:lsBlink 1s steps(1) infinite;color:#ff5a2a;margin-left:1px}
+.pk-map{position:relative;height:96px;border-radius:12px;overflow:hidden;margin:10px 0 4px}
+.pk-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pk-pin{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9aa3b5;box-shadow:0 3px 6px -2px rgba(0,0,0,.35)}
+.pk-pin.me{width:24px;height:24px;background:#ff5a2a;animation:lsBounce 2.2s ease-in-out infinite}
+.pk-pin.me b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(45deg);color:#fff;font:800 11px "Inter Tight",sans-serif}
 @media(max-width:980px){.ph-art{max-width:480px;width:100%;margin:10px auto 0}}
 @media(max-width:520px){.ph-art{height:470px}.ph-frame{width:84%}.ph-pack,.ph-prof{width:290px;bottom:40px}.ph-opm{width:260px;top:24px}.ph-opm .op-i{padding:6px 0}.ph-nfc{width:210px;height:132px;bottom:60px}.ph-nfc .rc-big{font-size:14px;margin-top:8px}.ph-nfc .rc-lg{font-size:10.5px;white-space:nowrap}.ph-nfc .rc-front{padding:13px 14px}.ls-badge.ph-badge{right:0;top:-8px;padding:8px 12px}.ls-badge.ph-badge b{font-size:22px}.ph-toast{right:0;top:-6px}.ph-search{top:20px;font-size:13px}}
 
